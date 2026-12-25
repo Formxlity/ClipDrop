@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f6fc"><title>ClipDrop · Shared clipboard</title>
+<link href="/ui.css" rel="stylesheet"><script defer src="/zxing.js"></script><script defer src="/input.js"></script><script defer src="/ui.js"></script>
+<link href="/extra.css" rel="stylesheet">
+</head>
+<body>
+<main>
+<header><b><span class="logo"><i></i></span>ClipDrop</b><span id="badge">Connecting</span></header>
+<section id="pair">
+<div class="glyph">⇄</div>
+<h1 id="title">Connecting to your PC</h1>
+<div id="code"></div><p id="tip">Keep this page open</p>
+</section>
+<div id="workspace" hidden>
+<div class="sub"><span id="mode">Manual</span><button id="bye">Disconnect</button></div>
+<nav aria-label="Input method">
+<button data-page="text" class="active">Text</button>
+<button data-page="scan">Scan</button>
+<button data-page="voice">Voice</button>
+<button data-page="history">History <span id="total">0</span></button>
+</nav>
+<div id="text-page">
+<section>
+<h2><span>↓</span> From PC</h2>
+<textarea id="incoming" readonly rows="4" placeholder="Waiting for your PC…" aria-label="From PC"></textarea>
+<button class="main" id="copy" disabled>Copy to phone</button>
+<a id="visit" target="_blank" rel="noopener noreferrer" hidden>Open link ↗</a>
+</section>
+<section>
+<h2><span>↑</span> To PC<small id="size">0 / 16 KB</small></h2>
+<textarea id="outgoing" rows="4" placeholder="Paste or type text here" aria-label="To PC"></textarea>
+<button class="main pale" id="send" disabled>Send to PC</button>
+</section>
+</div>
+<div id="scan-page" hidden>
+<section>
+<h2><span>⌗</span> Scan codes</h2>
+<div class="scanBox"><div class="bars"></div><strong>Frame one barcode or QR code</strong><small>Photos stay on your phone</small></div>
+<div class="twins"><button class="main" id="capture">Take photo</button><button class="main pale" id="select">Pick photos</button></div>
+<input type="file" hidden id="camera" accept="image/*" capture="environment">
+<input type="file" hidden id="photos" accept="image/*" multiple>
+<p id="scanStatus">Supports QR, EAN, Code 128 and more</p>
+<textarea id="codes" rows="5" aria-label="Scanned codes" placeholder="One code per line. Edit or add codes here."></textarea>
+<div class="sub"><span id="quantity">0 rows</span><button id="undo">Undo last</button></div>
+<button class="main" id="sendCodes" disabled>Send column to PC</button>
+<p>Format the Excel column as Text before pasting to keep leading zeros.</p>
+</section>
+</div>
+<div id="voice-page" hidden>
+<section>
+<h2><span>◉</span> Voice input</h2>
+<button class="main" id="dictate">Dictate with keyboard</button>
+<p>Tap the mic on your keyboard, then check the text before sending. Your keyboard may use a cloud service.</p>
+<textarea id="transcript" rows="5" aria-label="Voice draft" placeholder="Review your transcript or type here"></textarea>
+<button class="main pale" id="sendVoice" disabled>Send text to PC</button>
+</section>
+<section>
+<h2>Offline on PC <select id="language" aria-label="Speech language"><option value="zh-CN">Mandarin</option><option value="en-US" selected>English</option></select></h2>
+<p>Choose up to 20 seconds of audio for Windows to transcribe. Audio travels over unencrypted HTTP. Use a trusted network only.</p>
+<input hidden type="file" id="voiceFile" accept="audio/*" capture="user">
+<input hidden type="file" id="audioFile" accept="audio/*">
+<div class="twins"><button class="main" id="record">Record</button><button class="main pale" id="audioPick">Pick audio</button></div>
+<p id="speechStatus" role="status">If recording is unavailable, use your phone’s recorder first.</p>
+</section>
+</div>
+<div id="history-page" hidden>
+<section>
+<h2>Session <small>30 items · Cleared on disconnect</small></h2>
+<input type="search" id="search" placeholder="Search shared text" aria-label="Search history">
+<div class="sub"><button id="favorites">Starred only</button><button id="clear">Clear both</button></div>
+<div id="records"></div>
+</section>
+</div>
+</div>
+<p id="notice" role="status"></p>
+<footer>Local network · Unencrypted HTTP<br>Never share passwords, login codes or sensitive content</footer>
+</main>
+</body></html>
